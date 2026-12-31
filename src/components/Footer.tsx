@@ -26,10 +26,12 @@ export function Footer() {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-[#4B5260]">
               <a
-                href={`mailto:${SITE.email}`}
+                href={SITE.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="underline decoration-[#C9CDD6] underline-offset-4 transition-colors hover:text-[#1B4DFF] hover:decoration-[#1B4DFF]"
               >
-                {SITE.email}
+                {SITE.websiteDisplay}
               </a>
               <span className="text-[#C9CDD6]">/</span>
               <a
