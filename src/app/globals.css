@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEFED;
+  --ink-primary: #0E1116;
+  --ink-secondary: #4B5260;
+  --ink-muted: #767E8C;
+  --accent-cobalt: #1B4DFF;
+  --accent-cobalt-deep: #1238C7;
+  --hairline: #E2E4E9;
+  --hairline-strong: #C9CDD6;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-cobalt: var(--accent-cobalt);
+  --color-cobalt-deep: var(--accent-cobalt-deep);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  color-scheme: light;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SplitText mask wrapper breathing room — prevents clipping g, y, p, j descenders and italic overhangs */
+.split-line-mask {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
+
+/* Tactile press micro-interaction — isolated on inner wrapper so CSS never fights GSAP transform */
+.tactile-press {
+  transition: transform 150ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.group:active .tactile-press,
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Zero-JS CSS Scroll-Driven reading progress bar */
+@supports (animation-timeline: scroll()) {
+  .reading-progress-bar {
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: cf-grow-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes cf-grow-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Subtle tactile hover lift only on fine-pointer hover-capable devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover-hairline-shift {
+    transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+}
+
+/* Fine mineral paper SVG grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.028;
+}
+
+/* Accessibility: visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-bar {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .tactile-press {
+    transition-duration: 0ms;
+  }
 }
